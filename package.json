@@ -10,6 +10,8 @@
     "@codemirror/lang-json": "^6.0.2",
     "@codemirror/lang-markdown": "^6.5.0",
     "@fsegurai/codemirror-theme-tokyo-night-storm": "^6.2.3",
+    "cm6-theme-basic-dark": "^0.2.0",
+    "cm6-theme-solarized-dark": "^0.2.0",
     "codemirror-helix": "^0.5.1",
     "webpack": "^5.105.3"
   },

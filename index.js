@@ -7,8 +7,9 @@ import {autocompletion} from "@codemirror/autocomplete"
 // import { markdown } from '@codemirror/lang-markdown'
 import { javascript } from "@codemirror/lang-javascript";
 
+import { basicDark } from 'cm6-theme-basic-dark'
 import {  ViewPlugin, lineNumbers } from "@codemirror/view";
-import { tokyoNightStorm } from '@fsegurai/codemirror-theme-tokyo-night-storm'
+// import { tokyoNightStorm } from '@fsegurai/codemirror-theme-tokyo-night-storm'
 
 
 const customCommands = commands.of([
@@ -17,7 +18,10 @@ const customCommands = commands.of([
     aliases: ["s", "sv"],
     help: "Save the document to the cloud",
     handler(view, args) {
-      console.log("save?" )
+
+      const content = view.state.doc.toString();
+      console.log("save?",content )
+
     },
   },
 ]);
@@ -32,7 +36,7 @@ if(options.helix)
     }));
 
 extensions.push(customCommands)
-extensions.push(tokyoNightStorm)
+extensions.push(basicDark)
 extensions.push(lineNumbers())
 extensions.push(javascript())
 extensions.push(autocompletion())
@@ -45,15 +49,19 @@ const view = new EditorView(
   });
 
 return {
+  getContent:()=>
+  {
+      const content = view.state.doc.toString();
+      return content
+  },
   setContent:
   (c)=>
   {
-    // view.setState(EditorState.create({ "doc": c }));
-
-view.dispatch({
-  changes: { from: 0, to: view.state.doc.length, insert: c },
-annotations: Transaction.addToHistory.of(false),
-})
+    view.dispatch(
+      {
+        changes: { from: 0, to: view.state.doc.length, insert: c },
+        annotations: Transaction.addToHistory.of(false),
+      });
   }
 }
 }
